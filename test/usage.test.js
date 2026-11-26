@@ -68,7 +68,7 @@ test("status text hides a zero OD meter and the mixed percent", () => {
       spendLimitUsage: {},
     }
   );
-  assert.equal(statusText(snapshot), "| $(plan-grok) 10.0 $(symbol-misc) 0.0 |");
+  assert.equal(statusText(snapshot), "| Cursor 10.0 Other 0.0 |");
   assert.equal(statusText(snapshot).includes("99"), false);
   assert.equal(statusText(snapshot).includes("Team"), false);
 });
@@ -81,13 +81,13 @@ test("status text appends the OD percent", () => {
       spendLimitUsage: { individualUsed: 1429, individualLimit: 10000 },
     }
   );
-  assert.equal(statusText(snapshot), "| $(plan-grok) 100.0 $(symbol-misc) 26.1 $(credit-card) 14.3 |");
+  assert.equal(statusText(snapshot), "| Cursor 100.0 Other 26.1 $(credit-card) 14.3 |");
   assert.equal(statusText({
     planName: "Team",
     autoPercentUsed: 30.6,
     apiPercentUsed: 0.4,
     onDemand: null,
-  }), "| $(plan-grok) 30.6 $(symbol-misc) 0.4 |");
+  }), "| Cursor 30.6 Other 0.4 |");
 });
 
 test("each status meter gets its own alert level", () => {
@@ -104,7 +104,7 @@ test("each status meter gets its own alert level", () => {
     onDemand: { usedCents: 1243, limitCents: 0, percent: null },
   });
   assert.deepEqual(segments.map((segment) => [segment.id, segment.level]), [
-    ["grok", null],
+    ["auto", null],
     ["other", "error"],
     ["od", "error"],
   ]);

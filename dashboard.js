@@ -35,7 +35,6 @@ function dashboardHtml(webview, nonce) {
     .cards { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
     .card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 1 1 auto; background: var(--vscode-editorWidget-background); border: 1px solid var(--vscode-widget-border, transparent); border-radius: 8px; padding: 6px 12px; }
     .card .label { display: flex; align-items: center; min-height: 0; font-size: 12px; color: var(--vscode-descriptionForeground); }
-    .mark { width: 16px; height: 16px; display: block; fill: currentColor; }
     .card .value { font-size: 16.5px; font-weight: 700; margin-top: 0; white-space: nowrap; }
     .card .value.plan { color: var(--vscode-charts-blue, #4f8cff); }
     .card .value.warning { color: ${STATUS_WARNING_COLOR}; }
@@ -244,17 +243,6 @@ function dashboardHtml(webview, nonce) {
       box.append(caption, figure);
       return box;
     }
-    function grokMark() {
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("class", "mark");
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "Grok");
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", "M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z");
-      svg.append(path);
-      return svg;
-    }
     function emptyRow(columns, text) {
       const row = document.createElement("tr");
       const cell = el("td", text);
@@ -354,8 +342,8 @@ function dashboardHtml(webview, nonce) {
       const price = snapshot.price ? " (" + snapshot.price + ")" : "";
       const summary = [
         card("Тариф", (snapshot.planName || "—") + price, "plan"),
-        card(grokMark(), percent(snapshot.autoPercentUsed), limitLevel(snapshot.autoPercentUsed)),
-        card("Other", percent(snapshot.apiPercentUsed), limitLevel(snapshot.apiPercentUsed)),
+        card("Cursor Models", percent(snapshot.autoPercentUsed), limitLevel(snapshot.autoPercentUsed)),
+        card("Other Models", percent(snapshot.apiPercentUsed), limitLevel(snapshot.apiPercentUsed)),
       ];
       if (snapshot.onDemand) {
         const demand = snapshot.onDemand.percent == null

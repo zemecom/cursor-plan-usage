@@ -116,13 +116,13 @@ function percentAlertLevel(value) {
 function statusSegments(snapshot) {
   const segments = [
     {
-      id: "grok",
-      text: `$(plan-grok) ${formatStatusPercent(snapshot.autoPercentUsed)}`,
+      id: "auto",
+      text: `Cursor ${formatStatusPercent(snapshot.autoPercentUsed)}`,
       level: percentAlertLevel(snapshot.autoPercentUsed),
     },
     {
       id: "other",
-      text: `$(symbol-misc) ${formatStatusPercent(snapshot.apiPercentUsed)}`,
+      text: `Other ${formatStatusPercent(snapshot.apiPercentUsed)}`,
       level: percentAlertLevel(snapshot.apiPercentUsed),
     },
   ];
@@ -150,12 +150,11 @@ function tooltipMarkdown(snapshot) {
   const price = snapshot.price ? ` (${snapshot.price})` : "";
   return [
     `Тариф: ${snapshot.planName}${price}`,
-    `Grok: ${formatPercent(snapshot.autoPercentUsed)}`,
-    `Other: ${formatPercent(snapshot.apiPercentUsed)}`,
+    `Cursor Models: ${formatPercent(snapshot.autoPercentUsed)}`,
+    `Other Models: ${formatPercent(snapshot.apiPercentUsed)}`,
     ...(snapshot.onDemand ? [
       `OD: ${formatDollars(snapshot.onDemand.usedCents)} из ${formatDollars(snapshot.onDemand.limitCents)} (${formatPercent(snapshot.onDemand.percent)})`,
     ] : []),
-    `Потрачено: ${formatDollars(snapshot.totalSpendCents)} (включено ${formatDollars(snapshot.includedSpendCents)}, бонус ${formatDollars(snapshot.bonusSpendCents)}, лимит ${formatDollars(snapshot.limitCents)})`,
     `Тариф до: ${formatReset(snapshot.billingCycleEndMs)}`,
     "",
     "Клик открывает дашборд.",

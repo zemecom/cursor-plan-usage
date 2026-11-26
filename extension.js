@@ -13,7 +13,7 @@ function activate(context) {
   const items = {
     // Only shown while loading or on refresh error; plan name stays in tooltip/dashboard.
     status: createStatusItem(basePriority + 3),
-    grok: createStatusItem(basePriority + 2),
+    auto: createStatusItem(basePriority + 2),
     other: createStatusItem(basePriority + 1),
     od: createStatusItem(basePriority),
   };
@@ -52,7 +52,7 @@ function activate(context) {
   }
 
   function hideMeters() {
-    items.grok.hide();
+    items.auto.hide();
     items.other.hide();
     items.od.hide();
   }
@@ -64,7 +64,7 @@ function activate(context) {
       byId[segment.id] = segment;
     }
 
-    const meterIds = byId.od ? ["grok", "other", "od"] : ["grok", "other"];
+    const meterIds = byId.od ? ["auto", "other", "od"] : ["auto", "other"];
     items.status.hide();
 
     for (let index = 0; index < meterIds.length; index += 1) {
@@ -233,7 +233,7 @@ function activate(context) {
   }
 
   restartTimer();
-  context.subscriptions.push(items.status, items.grok, items.other, items.od, { dispose: () => clearInterval(timer) });
+  context.subscriptions.push(items.status, items.auto, items.other, items.od, { dispose: () => clearInterval(timer) });
   context.subscriptions.push(
     vscode.commands.registerCommand("cursorPlanUsage.openDashboard", openDashboard),
     vscode.commands.registerCommand("cursorPlanUsage.refresh", () => {

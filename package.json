@@ -1,8 +1,8 @@
 {
   "name": "cursor-plan-usage",
   "displayName": "Cursor Plan Usage",
-  "description": "Статусбар и дашборд тарифа Cursor: Grok, Other и OD.",
-  "version": "0.2.49",
+  "description": "Статусбар и дашборд тарифа Cursor: Cursor Models, Other Models и OD.",
+  "version": "0.2.51",
   "publisher": "zemecom",
   "author": "zemecom",
   "repository": {
